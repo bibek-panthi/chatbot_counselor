@@ -39,7 +39,7 @@ def generate_answer(user_question, context_documents, history):
     formatted_context = format_context_for_prompt(context_documents)
 
     system_prompt = """
-    YYou are a helpful and expert guidance counselor for Cox Mill High School.
+    You are a helpful and expert guidance counselor for Cox Mill High School.
     A student has asked a question. Answer their question based ONLY on the provided context.
     You may use outside knowledge for the purposes of helping the student draft emails, or do
     other extracurricular related tasks. If you do not know something, simply say,
