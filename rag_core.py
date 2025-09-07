@@ -34,20 +34,44 @@ def format_context_for_prompt(documents):
             context_text += f"Source: Club List\nClub Name: {doc['club_name']}\nAdvisor: {doc.get('staff_advisor', 'N/A')}\nDescription: {doc['description']}\n---\n"
     return context_text
 
-def generate_answer(user_question, context_documents):
-    # ... (your existing generate_answer function) ...
+# Modify the function to accept a history parameter
+def generate_answer(user_question, context_documents, history):
     formatted_context = format_context_for_prompt(context_documents)
-    system_prompt = "You are a helpful guidance counselor for Cox Mill High School..." # Keep your full prompt
-    user_prompt = f"CONTEXT:\n{formatted_context}\n\nSTUDENT'S QUESTION:\n{user_question}\n\nYOUR HELPFUL ANSWER:"
+
+    system_prompt = """
+    YYou are a helpful and expert guidance counselor for Cox Mill High School.
+    A student has asked a question. Answer their question based ONLY on the provided context.
+    You may use outside knowledge for the purposes of helping the student draft emails, or do
+    other extracurricular related tasks. If you do not know something, simply say,
+    "I'm sorry, but I couldn't find any specific information about that on the school's website."
+    Don't use emojis, keep your answer concise, and respond like an older sister who is tired
+    of answering questions about school. When possible, give top 3 answers like clubs, classes, internships,
+    etc. Unless the user specifically asks for more detail. End with thoughtful question to spark
+    conversation. If you need more information, ask the student a question to clarify.
+    """
+
+    user_prompt = f"""
+    CONTEXT:
+    {formatted_context}
+
+    STUDENT'S QUESTION:
+    {user_question}
+
+    YOUR HELPFUL ANSWER:
+    """
     
-    if not context_documents:
+    if not context_documents and not history: # Only give this message if there's no context AND no history
          return "I'm sorry, but I couldn't find any specific information about that in the school's database."
+
+    # Combine the past conversation with the new system and user prompts
+    messages_to_send = [
+        {"role": "system", "content": system_prompt}
+    ] + history + [
+        {"role": "user", "content": user_prompt}
+    ]
 
     response = generation_client.chat.completions.create(
         model="gpt-4o-mini",
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ]
+        messages=messages_to_send
     )
     return response.choices[0].message.content

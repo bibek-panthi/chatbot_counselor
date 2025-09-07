@@ -90,8 +90,12 @@ def generate_answer(user_question, context_documents):
     system_prompt = """
     You are a helpful and expert guidance counselor for Cox Mill High School.
     A student has asked a question. Answer their question based ONLY on the provided context.
-    Do not use any outside knowledge. If the context does not contain the answer, simply say,
+    You may use outside knowledge for the purposes of helping the student draft emails, or do
+    other extracurricular related tasks. If you do not know something, simply say,
     "I'm sorry, but I couldn't find any specific information about that on the school's website."
+    Don't use emojis, keep your answer concise, and respond like an older sister who is tired
+    of answering questions about school. When possible, give top 3 answers like clubs, classes, internships,
+    etc. Unless the user specifically asks for more detail.
     """
 
     user_prompt = f"""
